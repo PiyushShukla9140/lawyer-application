@@ -1,11 +1,9 @@
+import "dotenv/config"; // Must be at the very top
 import app from "./app";
-import dotenv from "dotenv"
+// ... connectDB and listen logic
+
+
 import connectDB from "./db";
-
-
-
-dotenv.config()
-
 const port = process.env.PORT || 5000
 
 

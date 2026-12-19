@@ -23,6 +23,10 @@ import router from "./routes/user.routes"
 // we are going to use app.use
 app.use("/api/v1/users",router)
 
+import workspaceRouter from "./routes/workspace.routes";
+
+app.use("/api/v1/workspaces", workspaceRouter);
+
 app.use(errorHandler);
 
 

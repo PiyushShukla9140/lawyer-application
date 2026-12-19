@@ -22,10 +22,15 @@ const uploadOnCloudinary = async(localFilePath:string):Promise<UploadApiResponse
         // file has been uploaded successfull
        
         // to delete file from the server we are going to use unlinkSync
-        fs.unlinkSync(localFilePath)
+        if(fs.existsSync(localFilePath)){
+            fs.unlinkSync(localFilePath);
+        }
         return response;
     } catch (error) {
-        fs.unlinkSync(localFilePath) // remove the locally saved temporary file as the upload operation got failed
+        if(fs.existsSync(localFilePath)){
+            fs.unlinkSync(localFilePath);
+        }
+         // remove the locally saved temporary file as the upload operation got failed
         return null;
     }
 }
@@ -50,8 +55,8 @@ const deleteFromCloudinary = async(cloudinaryUrl:string):Promise<any>=>{
 
         const response = await cloudinary.uploader.destroy(publicId)
         if(response?.result !== "ok"){
-        throw new ApiError(500, "Failed to delete image")
-    }
+            throw new ApiError(500, "Failed to delete image")
+        }
         
         return response
     }catch(error){
