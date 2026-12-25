@@ -13,6 +13,8 @@ const createWorkspace = asyncHandler(async(req:Request,res:Response)=>{
     // Step 5: Check wheteher created or nto
     // Step 6: return response
 
+    
+
     const userId = req.user?._id;
 
     if(!userId){
@@ -92,7 +94,7 @@ const updateWorkspace = asyncHandler(async(req:Request, res:Response)=>{
     const {workspaceId} = req.params;
     const {name,description} = req.body;
 
-    if(!name&& description === undefined){
+    if(!name && description === undefined){
         throw new ApiError(404,"Provide atleast one of the fields(name or description) to update.")
     }
 
@@ -125,7 +127,7 @@ const addWorkSpaceMember = asyncHandler(async(req:Request, res:Response)=>{
     const userToAdd = await User.findOne({ email: email.toLowerCase().trim() });
     if (!userToAdd) {
         throw new ApiError(404, "No registered SmartBrief user found with this email");
-    }
+    } 
 
     const workspace = req.workspace!;
 
@@ -202,7 +204,7 @@ const removeWorkspaceMember = asyncHandler(async (req: Request, res: Response) =
     if (workspace.owner.toString() === memberId) {
         throw new ApiError(403, "Workspace owner cannot be removed");
     }
-
+ 
     // Admins cannot remove other admins; only owners can
     const targetMember = workspace.members.find((m) => m.user.toString() === memberId);
     if (!targetMember) {

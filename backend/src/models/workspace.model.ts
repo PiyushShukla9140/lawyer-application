@@ -53,7 +53,7 @@ const workSpaceSchema = new Schema<IWorkSpace>({
             },
             role:{
                 type:String,
-                enum:["Owner","admin","editor","viewer"],
+                enum:["owner","admin","editor","viewer"],
                 default:"viewer"
 
             },

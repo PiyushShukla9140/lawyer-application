@@ -4,7 +4,7 @@ import app from "./app";
 
 
 import connectDB from "./db";
-const port = process.env.PORT || 5000
+const port = process.env.PORT || 8000
 
 
 

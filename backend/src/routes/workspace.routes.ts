@@ -18,7 +18,7 @@ const router = Router();
 router.use(verifyJWT);
 
 // General workspace routes
-router.route("/").post(createWorkspace);
+router.route("/create-workspace").post(createWorkspace);
 router.route("/me").get(getUserWorkspaces);
 
 // Workspace-specific routes protected by RBAC
