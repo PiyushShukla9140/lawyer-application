@@ -27,6 +27,12 @@ import workspaceRouter from "./routes/workspace.routes";
 
 app.use("/api/v1/workspaces", workspaceRouter);
 
+
+import documentRouter from "./routes/document.routes";
+
+app.use("/api/v1/documents", documentRouter);
+
+
 app.use(errorHandler);
 
 

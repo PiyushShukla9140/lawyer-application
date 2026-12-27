@@ -1,39 +1,80 @@
-import {model,Schema,Types, Document} from "mongoose"
+import mongoose, { Schema, Document, Types } from "mongoose";
 
-
-export interface IVersion extends Document{
-    _id: Types.ObjectId;
-    document:Types.ObjectId;
-    versionNumber:number;
-    fileUrl:string;
-    extractedText:string;
-    createdAt:Date;
+export interface IDocumentVersion extends Document {
+  _id: Types.ObjectId;
+  document: Types.ObjectId;
+  versionNumber: number;
+  fileKey: string;
+  fileUrl: string;
+  fileName: string;
+  fileSize: number;
+  mimeType: string;
+  uploadedBy: Types.ObjectId;
+  changeNote?: string;
+  status: "pending" | "processing" | "analyzed" | "failed";
+  createdAt: Date;
+  updatedAt: Date;
 }
 
-const docVersionSchema = new Schema<IVersion>({
-    document:{
-        type:Schema.Types.ObjectId,
-        ref:"Document",
-        required:[true,"Document version is required"],
-        index:true
-
+const documentVersionSchema = new Schema<IDocumentVersion>(
+  {
+    document: {
+      type: Schema.Types.ObjectId,
+      ref: "Document",
+      required: true,
+      index: true,
     },
-    versionNumber:{
-        type:Number,
-        required:[true,"version Number is required"]
+    versionNumber: {
+      type: Number,
+      required: true,
+      min: 1,
     },
-    fileUrl:{
-        type:String,
-        required:[true,"File url is required"]
-
+    fileKey: {
+      type: String,
+      required: true,
+      trim: true,
     },
-    extractedText:{
-        type:String,
-        required:true
+    fileUrl: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    fileName: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    fileSize: {
+      type: Number,
+      required: true,
+    },
+    mimeType: {
+      type: String,
+      required: true,
+    },
+    uploadedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    changeNote: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    status: {
+      type: String,
+      enum: ["pending", "processing", "analyzed", "failed"],
+      default: "pending",
+    },
+  },
+  { timestamps: true }
+);
 
-    }
+// Ensure version numbers are unique per document and speed up latest-version sorting
+documentVersionSchema.index({ document: 1, versionNumber: -1 }, { unique: true });
 
-},{timestamps: {createdAt:true,updatedAt:false}})
-
-
-export const DocVersion = model<IVersion>("DocVersion",docVersionSchema)
+export const DocumentVersion = mongoose.model<IDocumentVersion>(
+  "DocumentVersion",
+  documentVersionSchema
+);
